@@ -1,0 +1,27 @@
+# Environment and secrets
+.env
+.venv/
+
+# Python caches and build output
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+
+# Test, type-check, lint, and coverage output
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# IDE and OS files
+.idea/
+.vscode/
+*.code-workspace
+.DS_Store
+Thumbs.db
+
