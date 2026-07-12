@@ -11,9 +11,7 @@ def main() -> None:
     """Index text files and answer one question with retrieved snippets."""
     docs_dir = Path("docs")
     documents = [
-        source_document_from_path(path)
-        for path in sorted(docs_dir.glob("*.md"))
-        if path.is_file()
+        source_document_from_path(path) for path in sorted(docs_dir.glob("*.md")) if path.is_file()
     ]
     if not documents:
         print("No markdown documents found in docs/.")

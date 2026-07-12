@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | `GET` | `/health` | 返回服务状态和当前模型名 |
 | `POST` | `/chat` | 执行一次 Agent 对话并返回结构化结果 |
-| `POST` | `/chat/stream` | 返回 `application/x-ndjson` 事件流 |
+| `POST` | `/chat/stream` | 在 Agent 运行过程中返回 `application/x-ndjson` 事件流 |
 
 `POST /chat` 请求示例：
 
@@ -55,7 +55,7 @@ uv run mypy shared 01_llm_chat 02_structured_output 03_tool_calling 04_agent_loo
 
 ## 当前限制
 
-- `/chat/stream` 当前按运行结果输出 NDJSON 事件，不是模型 token 级 streaming。
+- `/chat/stream` 以 Agent 节点/trace 为粒度输出事件，不是模型 token 级 streaming。
 - 默认后端每次请求构建 runner，后续可加入应用生命周期级缓存和资源管理。
 - 生产部署参数、认证和限流尚未纳入本学习模块。
 

@@ -33,7 +33,7 @@ build-backend = "setuptools.build_meta"
 include = ["shared*"]
 
 [tool.pytest.ini_options]
-addopts = "--strict-markers --strict-config --cov=shared --cov-report=term-missing"
+addopts = "--strict-markers --strict-config --cov=shared --cov=01_llm_chat --cov=02_structured_output --cov=03_tool_calling --cov=04_agent_loop --cov=05_rag --cov=06_memory --cov=07_langgraph --cov=08_fastapi_service --cov-report=term-missing"
 testpaths = ["tests"]
 
 [tool.ruff]
@@ -46,6 +46,10 @@ ignore = ["D100", "D104"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**/*.py" = ["D", "ANN"]
+"06_memory/demo.py" = ["E402"]
+"07_langgraph/demo.py" = ["E402"]
+"08_fastapi_service/app.py" = ["E402"]
+"08_fastapi_service/server.py" = ["E402"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"

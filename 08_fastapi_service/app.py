@@ -1,8 +1,12 @@
 """FastAPI application for the agent learning lab."""
 
 import json
-from collections.abc import AsyncIterator, Callable
+from collections.abc import AsyncIterator, Callable, Iterator
 from typing import Protocol
+
+from shared.module_paths import install_learning_module_paths
+
+install_learning_module_paths()
 
 from api_models import ChatRequest, ChatResponse, HealthResponse, TraceEventResponse
 from config import AgentConfig
@@ -19,6 +23,11 @@ class AgentBackend(Protocol):
 
     def run(self, user_input: str, *, thread_id: str = "default") -> LangGraphRunResult:
         """Run an agent turn."""
+
+    def stream_events(
+        self, user_input: str, *, thread_id: str = "default"
+    ) -> Iterator[dict[str, object]]:
+        """Yield progress events for an agent turn."""
 
 
 AgentFactory = Callable[[], AgentBackend]
@@ -47,8 +56,10 @@ def create_app(agent_factory: AgentFactory | None = None) -> FastAPI:
     @app.post("/chat/stream")
     async def chat_stream(request: ChatRequest) -> StreamingResponse:
         backend = _build_backend(app.state.agent_factory)
-        result = backend.run(request.message, thread_id=request.thread_id)
-        return StreamingResponse(_stream_result(result), media_type="application/x-ndjson")
+        return StreamingResponse(
+            _stream_backend(backend, request),
+            media_type="application/x-ndjson",
+        )
 
     return app
 
@@ -76,12 +87,9 @@ def _response_from_result(result: LangGraphRunResult) -> ChatResponse:
     )
 
 
-async def _stream_result(result: LangGraphRunResult) -> AsyncIterator[str]:
-    yield json.dumps({"event": "start"}, ensure_ascii=False) + "\n"
-    for event in result.trace:
-        yield json.dumps({"event": "trace", "data": event}, ensure_ascii=False) + "\n"
-    payload = _response_from_result(result).model_dump()
-    yield json.dumps({"event": "final", "data": payload}, ensure_ascii=False) + "\n"
+async def _stream_backend(backend: AgentBackend, request: ChatRequest) -> AsyncIterator[str]:
+    for event in backend.stream_events(request.message, thread_id=request.thread_id):
+        yield json.dumps(event, ensure_ascii=False) + "\n"
 
 
 app = create_app()

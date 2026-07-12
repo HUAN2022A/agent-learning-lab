@@ -1,6 +1,7 @@
 """Tests for the FastAPI service layer."""
 
 import json
+from collections.abc import Iterator
 
 from app import create_app
 from fastapi.testclient import TestClient
@@ -12,8 +13,11 @@ from shared.exceptions import ConfigurationError
 class FakeBackend:
     """Deterministic fake agent backend for API tests."""
 
+    run_called = False
+
     def run(self, user_input: str, *, thread_id: str = "default") -> LangGraphRunResult:
         """Return a canned agent result."""
+        self.run_called = True
         return LangGraphRunResult(
             ok=True,
             stop_reason="final_answer",
@@ -22,6 +26,24 @@ class FakeBackend:
             step_count=1,
             trace=[{"type": "llm_request", "message": "step=1"}],
         )
+
+    def stream_events(
+        self, user_input: str, *, thread_id: str = "default"
+    ) -> Iterator[dict[str, object]]:
+        """Yield canned stream events without calling run."""
+        yield {"event": "start"}
+        yield {"event": "trace", "data": {"type": "llm_request", "message": "step=1"}}
+        yield {
+            "event": "final",
+            "data": {
+                "ok": True,
+                "stop_reason": "final_answer",
+                "answer": f"{thread_id}: {user_input}",
+                "error": None,
+                "step_count": 1,
+                "trace": [{"type": "llm_request", "message": "step=1"}],
+            },
+        }
 
 
 def test_health_does_not_require_agent_configuration() -> None:
@@ -66,7 +88,8 @@ def test_chat_maps_configuration_error_to_503() -> None:
 
 
 def test_stream_returns_ndjson_events() -> None:
-    client = TestClient(create_app(lambda: FakeBackend()))
+    backend = FakeBackend()
+    client = TestClient(create_app(lambda: backend))
 
     response = client.post("/chat/stream", json={"message": "hello"})
 
@@ -76,3 +99,4 @@ def test_stream_returns_ndjson_events() -> None:
     assert lines[1]["event"] == "trace"
     assert lines[-1]["event"] == "final"
     assert lines[-1]["data"]["answer"] == "default: hello"
+    assert backend.run_called is False

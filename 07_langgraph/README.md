@@ -26,6 +26,7 @@ flowchart TD
 - `GraphAgentState`：LangGraph 运行状态，包含 messages、pending tool calls、step count、trace 和停止信息。
 - `LangGraphAgentRunner`：封装图构建、调用和结果转换。
 - `LangGraphRunResult`：对外返回的运行结果，形状接近 `04_agent_loop.StepResult`。
+- `stream_events`：基于 LangGraph 更新事件输出 start、trace 和 final 事件。
 - 可选 `enable_checkpointing=True`：使用 LangGraph `MemorySaver` 编译图。
 
 ## 运行
@@ -41,13 +42,12 @@ uv run python 07_langgraph/demo.py
 ```powershell
 uv run pytest tests/test_langgraph_runner.py
 uv run ruff check .
-uv run mypy shared 01_llm_chat 02_structured_output 03_tool_calling 04_agent_loop 05_rag 06_memory 07_langgraph tests
+uv run mypy shared 01_llm_chat 02_structured_output 03_tool_calling 04_agent_loop 05_rag 06_memory 07_langgraph 08_fastapi_service tests
 ```
 
 ## 当前限制
 
-- 当前图保持同步执行，暂未实现异步节点和流式事件输出。
-- 模型请求和工具执行没有复刻 `04_agent_loop` 的线程级超时包装。
+- 当前图保持同步节点执行，流式事件以节点完成为粒度，不是 token 级 streaming。
 - checkpointer 作为编译选项提供，demo 中默认关闭。
 
 ## 当前状态

@@ -44,7 +44,4 @@ class ShortTermMemory:
 
     def as_chat_messages(self) -> list[dict[str, str]]:
         """Return messages in a Chat Completions-compatible shape."""
-        return [
-            {"role": message.role, "content": message.content}
-            for message in self._messages
-        ]
+        return [{"role": message.role, "content": message.content} for message in self._messages]

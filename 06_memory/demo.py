@@ -1,5 +1,14 @@
 """Minimal demo for short-term and long-term memory."""
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from shared.module_paths import install_learning_module_paths
+
+install_learning_module_paths()
+
 from manager import MemoryManager
 
 

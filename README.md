@@ -76,7 +76,7 @@ Copy-Item .env.example .env
 uv run pytest
 uv run ruff check .
 uv run ruff format --check .
-uv run mypy shared tests
+uv run mypy shared 01_llm_chat 02_structured_output 03_tool_calling 04_agent_loop 05_rag 06_memory 07_langgraph 08_fastapi_service tests
 ```
 
 生成 HTML 覆盖率报告：

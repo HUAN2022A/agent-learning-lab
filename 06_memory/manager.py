@@ -54,8 +54,5 @@ class MemoryManager:
             parts.extend(f"- {message.role}: {message.content}" for message in recent)
         if recalled:
             parts.append("Relevant long-term memories:")
-            parts.extend(
-                f"- ({result.score:.3f}) {result.memory.content}"
-                for result in recalled
-            )
+            parts.extend(f"- ({result.score:.3f}) {result.memory.content}" for result in recalled)
         return "\n".join(parts)
