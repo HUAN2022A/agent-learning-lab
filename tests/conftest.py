@@ -11,9 +11,11 @@ from shared.config import get_settings
 LLM_CHAT_DIR = Path(__file__).parents[1] / "01_llm_chat"
 STRUCTURED_OUTPUT_DIR = Path(__file__).parents[1] / "02_structured_output"
 TOOL_CALLING_DIR = Path(__file__).parents[1] / "03_tool_calling"
+AGENT_LOOP_DIR = Path(__file__).parents[1] / "04_agent_loop"
 sys.path.insert(0, str(LLM_CHAT_DIR))
 sys.path.insert(0, str(STRUCTURED_OUTPUT_DIR))
 sys.path.insert(0, str(TOOL_CALLING_DIR))
+sys.path.insert(0, str(AGENT_LOOP_DIR))
 
 
 @pytest.fixture(autouse=True)
