@@ -1,11 +1,15 @@
 """Shared test isolation for environment-backed settings."""
 
+import sys
 from collections.abc import Generator
 from pathlib import Path
 
 import pytest
 
 from shared.config import get_settings
+
+LLM_CHAT_DIR = Path(__file__).parents[1] / "01_llm_chat"
+sys.path.insert(0, str(LLM_CHAT_DIR))
 
 
 @pytest.fixture(autouse=True)

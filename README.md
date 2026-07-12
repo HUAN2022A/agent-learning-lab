@@ -89,7 +89,7 @@ uv run pytest --cov-report=html
 
 | 模块 | 主题 | 状态 |
 | --- | --- | --- |
-| `01_llm_chat` | 普通 LLM 对话 | Planned |
+| `01_llm_chat` | 普通 LLM 对话 | Implemented |
 | `02_structured_output` | Structured Output | Planned |
 | `03_tool_calling` | Tool Calling | Planned |
 | `04_agent_loop` | Agent Loop | Planned |
@@ -115,7 +115,7 @@ test(config): cover environment validation
 ## Roadmap
 
 - [x] 初始化工程骨架、共享配置、客户端工厂、日志和 CI。
-- [ ] 完成基础对话并记录请求与响应处理方式。
+- [x] 完成基础对话并记录请求与响应处理方式。
 - [ ] 依次实现结构化输出、工具调用和 Agent Loop。
 - [ ] 增加 RAG、Memory 与 LangGraph 编排。
 - [ ] 提供 FastAPI 接口、集成测试和部署说明。
@@ -128,4 +128,3 @@ test(config): cover environment validation
 ## License
 
 本项目使用 [MIT License](LICENSE)。
-
