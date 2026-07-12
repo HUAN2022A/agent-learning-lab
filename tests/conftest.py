@@ -9,7 +9,9 @@ import pytest
 from shared.config import get_settings
 
 LLM_CHAT_DIR = Path(__file__).parents[1] / "01_llm_chat"
+STRUCTURED_OUTPUT_DIR = Path(__file__).parents[1] / "02_structured_output"
 sys.path.insert(0, str(LLM_CHAT_DIR))
+sys.path.insert(0, str(STRUCTURED_OUTPUT_DIR))
 
 
 @pytest.fixture(autouse=True)
