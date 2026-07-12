@@ -66,6 +66,10 @@ Copy-Item .env.example .env
 | `LLM_MODEL` | 服务支持的模型名 | `gpt-4o-mini` |
 | `LLM_TIMEOUT_SECONDS` | 请求超时，范围 `(0, 300]` | `30` |
 | `LLM_MAX_RETRIES` | 自动重试次数，范围 `[0, 10]` | `2` |
+| `KNOWLEDGE_DOCS_DIR` | 个人知识库文档目录 | `knowledge_docs` |
+| `KNOWLEDGE_INDEX_PATH` | 个人知识库索引文件 | `.knowledge_qa/index.json` |
+| `EMBEDDING_MODEL` | OpenAI-compatible embedding 模型名 | `text-embedding-3-small` |
+| `EMBEDDING_BACKEND` | embedding 后端，`openai`、`hashing` 或 `auto` | `auto` |
 | `LOG_LEVEL` | 日志级别 | `INFO` |
 
 配置优先从环境变量读取，也会读取项目根目录的 `.env`。测试会使用隔离的临时配置，不访问真实模型服务。
@@ -76,7 +80,7 @@ Copy-Item .env.example .env
 uv run pytest
 uv run ruff check .
 uv run ruff format --check .
-uv run mypy shared 01_llm_chat 02_structured_output 03_tool_calling 04_agent_loop 05_rag 06_memory 07_langgraph 08_fastapi_service tests
+uv run mypy shared 01_llm_chat 02_structured_output 03_tool_calling 04_agent_loop 05_rag 06_memory 07_langgraph 08_fastapi_service knowledge_qa_app tests
 ```
 
 生成 HTML 覆盖率报告：
@@ -97,6 +101,7 @@ uv run pytest --cov-report=html
 | `06_memory` | Memory | Implemented |
 | `07_langgraph` | LangGraph | Implemented |
 | `08_fastapi_service` | FastAPI 服务 | Implemented |
+| `knowledge_qa_app` | 个人知识问答助手 | Implemented |
 
 ## Commit 规范
 

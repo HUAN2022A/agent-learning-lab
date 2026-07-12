@@ -1,6 +1,8 @@
 # Environment and secrets
 .env
 .venv/
+knowledge_docs/
+.knowledge_qa/
 
 # Python caches and build output
 __pycache__/
@@ -24,4 +26,3 @@ coverage.xml
 *.code-workspace
 .DS_Store
 Thumbs.db
-

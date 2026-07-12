@@ -1,6 +1,7 @@
 """Environment-backed application settings."""
 
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 
 from pydantic import Field, SecretStr
@@ -23,6 +24,10 @@ class Settings(BaseSettings):
     llm_timeout_seconds: float = Field(default=30.0, gt=0, le=300)
     llm_max_retries: int = Field(default=2, ge=0, le=10)
     structured_output_max_retries: int = Field(default=2, ge=0, le=5)
+    knowledge_docs_dir: Path = Path("knowledge_docs")
+    knowledge_index_path: Path = Path(".knowledge_qa/index.json")
+    embedding_model: str = "text-embedding-3-small"
+    embedding_backend: Literal["openai", "hashing", "auto"] = "auto"
     log_level: Literal["CRITICAL", "ERROR", "WARNING", "INFO", "DEBUG"] = "INFO"
 
 

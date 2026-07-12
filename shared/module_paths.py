@@ -12,6 +12,7 @@ MODULE_DIRS = (
     "06_memory",
     "07_langgraph",
     "08_fastapi_service",
+    "knowledge_qa_app",
 )
 
 
