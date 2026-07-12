@@ -10,6 +10,7 @@ dependencies = [
     "pydantic>=2.10.0,<3",
     "pydantic-settings>=2.7.0,<3",
     "python-dotenv>=1.0.1,<2",
+    "tzdata>=2025.2",
 ]
 
 [dependency-groups]
@@ -48,5 +49,7 @@ convention = "google"
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["shared", "01_llm_chat", "02_structured_output", "tests"]
+explicit_package_bases = true
+exclude = ["01_llm_chat/demo.py", "03_tool_calling/demo.py"]
+files = ["shared", "01_llm_chat", "02_structured_output", "03_tool_calling", "tests"]
 plugins = ["pydantic.mypy"]
