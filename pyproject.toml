@@ -48,5 +48,5 @@ convention = "google"
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["shared", "tests"]
+files = ["shared", "01_llm_chat", "02_structured_output", "tests"]
 plugins = ["pydantic.mypy"]
