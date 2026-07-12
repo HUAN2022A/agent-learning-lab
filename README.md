@@ -93,10 +93,10 @@ uv run pytest --cov-report=html
 | `02_structured_output` | Structured Output | Implemented |
 | `03_tool_calling` | Tool Calling | Implemented |
 | `04_agent_loop` | Agent Loop | Implemented |
-| `05_rag` | RAG | Planned |
-| `06_memory` | Memory | Planned |
-| `07_langgraph` | LangGraph | Planned |
-| `08_fastapi_service` | FastAPI 服务 | Planned |
+| `05_rag` | RAG | Implemented |
+| `06_memory` | Memory | Implemented |
+| `07_langgraph` | LangGraph | Implemented |
+| `08_fastapi_service` | FastAPI 服务 | Implemented |
 
 ## Commit 规范
 
@@ -119,8 +119,8 @@ test(config): cover environment validation
 - [x] 完成结构化输出、Pydantic 校验、有限重试和文本 fallback。
 - [x] 实现模型原生 Tool Calling、工具注册表、参数校验和安全工具执行。
 - [x] 实现多步 Agent Loop、停止条件、超时、重复检测和轨迹记录。
-- [ ] 增加 RAG、Memory 与 LangGraph 编排。
-- [ ] 提供 FastAPI 接口、集成测试和部署说明。
+- [x] 增加 RAG、Memory 与 LangGraph 编排。
+- [x] 提供 FastAPI 接口、集成测试和部署说明。
 - [ ] 补充架构决策记录、演示截图和性能观察。
 
 ## 安全说明

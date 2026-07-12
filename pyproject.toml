@@ -6,16 +6,19 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = { file = "LICENSE" }
 dependencies = [
+    "fastapi>=0.115.0,<1",
     "langgraph>=0.2.70,<1",
     "openai>=1.68.0,<3",
     "pydantic>=2.10.0,<3",
     "pydantic-settings>=2.7.0,<3",
     "python-dotenv>=1.0.1,<2",
     "tzdata>=2025.2",
+    "uvicorn[standard]>=0.30.0,<1",
 ]
 
 [dependency-groups]
 dev = [
+    "httpx>=0.27.0,<1",
     "mypy>=1.15.0,<2",
     "pytest>=8.3.0,<9",
     "pytest-cov>=6.0.0,<8",
@@ -58,6 +61,7 @@ exclude = [
     "05_rag/demo.py",
     "06_memory/demo.py",
     "07_langgraph/demo.py",
+    "08_fastapi_service/server.py",
 ]
 files = [
     "shared",
@@ -68,6 +72,7 @@ files = [
     "05_rag",
     "06_memory",
     "07_langgraph",
+    "08_fastapi_service",
     "tests",
 ]
 plugins = ["pydantic.mypy"]
