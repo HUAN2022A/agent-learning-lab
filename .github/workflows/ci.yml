@@ -30,7 +30,7 @@ jobs:
         run: uv run ruff check .
 
       - name: Run Mypy
-        run: uv run mypy shared 01_llm_chat 02_structured_output 03_tool_calling 04_agent_loop 05_rag tests
+        run: uv run mypy shared 01_llm_chat 02_structured_output 03_tool_calling 04_agent_loop 05_rag 06_memory tests
 
       - name: Run tests with coverage
         run: uv run pytest --cov-report=term-missing --cov-report=xml
