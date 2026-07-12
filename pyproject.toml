@@ -50,6 +50,19 @@ convention = "google"
 python_version = "3.12"
 strict = true
 explicit_package_bases = true
-exclude = ["01_llm_chat/demo.py", "03_tool_calling/demo.py", "04_agent_loop/demo.py"]
-files = ["shared", "01_llm_chat", "02_structured_output", "03_tool_calling", "04_agent_loop", "tests"]
+exclude = [
+    "01_llm_chat/demo.py",
+    "03_tool_calling/demo.py",
+    "04_agent_loop/demo.py",
+    "05_rag/demo.py",
+]
+files = [
+    "shared",
+    "01_llm_chat",
+    "02_structured_output",
+    "03_tool_calling",
+    "04_agent_loop",
+    "05_rag",
+    "tests",
+]
 plugins = ["pydantic.mypy"]
