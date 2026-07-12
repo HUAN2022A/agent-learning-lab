@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = { file = "LICENSE" }
 dependencies = [
+    "langgraph>=0.2.70,<1",
     "openai>=1.68.0,<3",
     "pydantic>=2.10.0,<3",
     "pydantic-settings>=2.7.0,<3",
@@ -56,6 +57,7 @@ exclude = [
     "04_agent_loop/demo.py",
     "05_rag/demo.py",
     "06_memory/demo.py",
+    "07_langgraph/demo.py",
 ]
 files = [
     "shared",
@@ -65,6 +67,7 @@ files = [
     "04_agent_loop",
     "05_rag",
     "06_memory",
+    "07_langgraph",
     "tests",
 ]
 plugins = ["pydantic.mypy"]

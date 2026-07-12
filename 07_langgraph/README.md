@@ -1,24 +1,55 @@
 # 07 - LangGraph
 
+本模块把 `04_agent_loop` 中的手写循环迁移为 LangGraph 状态图。图节点负责模型调用和工具执行，条件边根据状态决定继续循环或结束。
+
 ## 学习目标
 
-使用图结构表达复杂 Agent 的状态、分支、循环、检查点和恢复过程。
+- 使用 `StateGraph` 表达 Agent 的状态、节点和条件边。
+- 对比手写 `while` 循环与图编排在可读性、恢复和观测方面的差异。
+- 保留工程边界：最大步数、重复工具调用检测、连续工具失败阈值和 trace。
+- 通过可选 checkpointer 展示 LangGraph 的检查点能力入口。
 
-## 计划实现
+## 图结构
 
-- 将手写 Agent Loop 迁移为状态图。
-- 添加条件边、检查点和中断恢复。
-- 比较框架编排与手写循环的取舍。
+```mermaid
+flowchart TD
+    A[call_model] --> B{has stop reason?}
+    B -- yes --> E[END]
+    B -- no, tool calls --> C[execute_tools]
+    C --> D{has stop reason?}
+    D -- yes --> E
+    D -- no --> A
+```
 
-## 核心概念
+## 已实现对象
 
-State Graph、Node、Edge、Reducer、Checkpoint、Human-in-the-loop。
+- `GraphAgentState`：LangGraph 运行状态，包含 messages、pending tool calls、step count、trace 和停止信息。
+- `LangGraphAgentRunner`：封装图构建、调用和结果转换。
+- `LangGraphRunResult`：对外返回的运行结果，形状接近 `04_agent_loop.StepResult`。
+- 可选 `enable_checkpointing=True`：使用 LangGraph `MemorySaver` 编译图。
+
+## 运行
+
+```powershell
+uv run python 07_langgraph/demo.py
+```
+
+需要先在 `.env` 中配置 OpenAI-compatible 服务。
+
+## 测试
+
+```powershell
+uv run pytest tests/test_langgraph_runner.py
+uv run ruff check .
+uv run mypy shared 01_llm_chat 02_structured_output 03_tool_calling 04_agent_loop 05_rag 06_memory 07_langgraph tests
+```
+
+## 当前限制
+
+- 当前图保持同步执行，暂未实现异步节点和流式事件输出。
+- 模型请求和工具执行没有复刻 `04_agent_loop` 的线程级超时包装。
+- checkpointer 作为编译选项提供，demo 中默认关闭。
 
 ## 当前状态
 
-**Planned**
-
-## 模块关系
-
-重构并组合 `04_agent_loop` 至 `06_memory` 的能力；最终由 `08_fastapi_service` 提供服务接口。
-
+**Implemented**

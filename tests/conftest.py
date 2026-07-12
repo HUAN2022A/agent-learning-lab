@@ -14,12 +14,14 @@ TOOL_CALLING_DIR = Path(__file__).parents[1] / "03_tool_calling"
 AGENT_LOOP_DIR = Path(__file__).parents[1] / "04_agent_loop"
 RAG_DIR = Path(__file__).parents[1] / "05_rag"
 MEMORY_DIR = Path(__file__).parents[1] / "06_memory"
+LANGGRAPH_DIR = Path(__file__).parents[1] / "07_langgraph"
 sys.path.insert(0, str(LLM_CHAT_DIR))
 sys.path.insert(0, str(STRUCTURED_OUTPUT_DIR))
 sys.path.insert(0, str(TOOL_CALLING_DIR))
 sys.path.insert(0, str(AGENT_LOOP_DIR))
 sys.path.insert(0, str(RAG_DIR))
 sys.path.insert(0, str(MEMORY_DIR))
+sys.path.insert(0, str(LANGGRAPH_DIR))
 
 
 @pytest.fixture(autouse=True)
