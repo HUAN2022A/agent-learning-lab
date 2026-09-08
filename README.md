@@ -1,5 +1,7 @@
 # Agent Learning Lab
 
+[![CI](https://github.com/HUAN2022A/agent-learning-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/HUAN2022A/agent-learning-lab/actions/workflows/ci.yml)
+
 `agent-learning-lab` 是一个渐进式学习大模型应用工程的开源仓库。项目从最小 LLM 对话出发，逐步覆盖 Structured Output、Tool Calling、Agent Loop、RAG、Memory、LangGraph 与 FastAPI 服务化，并持续补充类型检查、异常处理、测试和文档。
 
 项目同时定位为：可复现的学习项目、便于面试官阅读的作品集，以及沉淀 Agent 工程实践的实验仓库。当前阶段只提供工程骨架和共享基础设施，不包含各学习模块的业务实现。
